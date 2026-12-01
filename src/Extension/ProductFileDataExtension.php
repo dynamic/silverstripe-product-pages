@@ -5,17 +5,16 @@ namespace Dynamic\Products\Extension;
 use Dynamic\Products\Model\ProductFile;
 use Dynamic\Products\Page\Product;
 use SilverStripe\Core\ClassInfo;
-use SilverStripe\Dev\Debug;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\GridField\GridFieldAddExistingAutocompleter;
 use SilverStripe\Forms\GridField\GridFieldAddNewButton;
 use SilverStripe\Forms\GridField\GridFieldConfig_RelationEditor;
-use SilverStripe\ORM\DataExtension;
+use SilverStripe\Core\Extension;
 use Symbiote\GridFieldExtensions\GridFieldAddExistingSearchButton;
 
-class ProductFileDataExtension extends DataExtension
+class ProductFileDataExtension extends Extension
 {
     /**
      * @var array

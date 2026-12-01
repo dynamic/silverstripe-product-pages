@@ -1,16 +1,29 @@
-# SilverStripe Products
+# Silverstripe Product Pages
 
-A module to display a product catalog in your website. 
+A product catalog for Silverstripe CMS 6, built from pages: product categories, product pages that own their SKU,
+images and brochures, and a filterable product file collection.
 
-[![Build Status](https://travis-ci.org/dynamic/silverstripe-products.svg?branch=master)](https://travis-ci.org/dynamic/silverstripe-products)
-[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/dynamic/silverstripe-products/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/dynamic/silverstripe-products/?branch=master)
-[![Build Status](https://scrutinizer-ci.com/g/dynamic/silverstripe-products/badges/build.png?b=master)](https://scrutinizer-ci.com/g/dynamic/silverstripe-products/build-status/master)
-[![codecov](https://codecov.io/gh/dynamic/silverstripe-products/branch/master/graph/badge.svg)](https://codecov.io/gh/dynamic/silverstripe-products)
+[![Latest Stable Version](https://poser.pugx.org/dynamic/silverstripe-product-pages/v/stable)](https://packagist.org/packages/dynamic/silverstripe-product-pages)
+[![License](https://poser.pugx.org/dynamic/silverstripe-product-pages/license)](https://packagist.org/packages/dynamic/silverstripe-product-pages)
 
-[![Latest Stable Version](https://poser.pugx.org/dynamic/silverstripe-products/v/stable)](https://packagist.org/packages/dynamic/silverstripe-products)
-[![Total Downloads](https://poser.pugx.org/dynamic/silverstripe-products/downloads)](https://packagist.org/packages/dynamic/silverstripe-products)
-[![Latest Unstable Version](https://poser.pugx.org/dynamic/silverstripe-products/v/unstable)](https://packagist.org/packages/dynamic/silverstripe-products)
-[![License](https://poser.pugx.org/dynamic/silverstripe-products/license)](https://packagist.org/packages/dynamic/silverstripe-products)
+## Relationship to dynamic/silverstripe-products
+
+This package continues the **page-based model** of `dynamic/silverstripe-products` 1.x (product pages own their
+SKU, Images and Brochures). `dynamic/silverstripe-products` 2.x moved to a different model (product pages link to a
+separate `ProductObject`), so the two lines were split into separate packages.
+
+Namespaces (`Dynamic\Products\...`) and table names are unchanged, so a project on `dynamic/silverstripe-products`
+1.x switches by replacing the package in `composer.json` — no data migration beyond the image relation task below.
+The two packages conflict and cannot be installed together.
+
+### Upgrading from dynamic/silverstripe-products 1.0.x
+
+`Product.Images` changed from `Image` to `File`, renaming the join column `Product_Images.ImageID` to `FileID`.
+After `dev/build`, run once:
+
+```
+sake tasks:product-image-relation-update-task
+```
 
 ## Overview
 
@@ -20,15 +33,15 @@ Instructions to create custom product files are included below.
 
 ## Requirements
 
-* SilverStripe ^4.0
-* dynamic/silverstripe-collection ^2.0
-* symbiote/silverstripe-gridfieldextensions ^3.0
-* bummzack/sortablefile ^2.0
+* Silverstripe CMS ^6 (PHP ^8.3)
+* dynamic/silverstripe-collection ^4
+* symbiote/silverstripe-gridfieldextensions ^5
+* bummzack/sortablefile ^3
 
 ## Installation
 
 ```
-composer require dynamic/silverstripe-products
+composer require dynamic/silverstripe-product-pages
 ```
 
 ## Usage

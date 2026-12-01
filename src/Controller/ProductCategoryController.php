@@ -3,7 +3,7 @@
 namespace Dynamic\Products\Page;
 
 use SilverStripe\Control\HTTPRequest;
-use SilverStripe\ORM\PaginatedList;
+use SilverStripe\Model\List\PaginatedList;
 
 class ProductCategoryController extends \PageController
 {
@@ -11,7 +11,7 @@ class ProductCategoryController extends \PageController
      * @param HTTPRequest|null $request
      * @return PaginatedList
      */
-    public function ProductPaginatedList(HTTPRequest $request = null)
+    public function ProductPaginatedList(?HTTPRequest $request = null)
     {
         if (!$request instanceof HTTPRequest) {
             $request = $this->getRequest();

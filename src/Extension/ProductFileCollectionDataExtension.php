@@ -5,10 +5,10 @@ namespace Dynamic\Products\Extension;
 use Dynamic\Products\Page\Product;
 use Dynamic\Products\Page\ProductCategory;
 use SilverStripe\Forms\DropdownField;
-use SilverStripe\ORM\ArrayList;
-use SilverStripe\ORM\DataExtension;
+use SilverStripe\Model\List\ArrayList;
+use SilverStripe\Core\Extension;
 
-class ProductFileCollectionDataExtension extends DataExtension
+class ProductFileCollectionDataExtension extends Extension
 {
     /**
      * @param $object

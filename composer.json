@@ -1,6 +1,6 @@
 {
-    "name": "dynamic/silverstripe-products",
-    "description": "Create a product catalog in SilverStripe",
+    "name": "dynamic/silverstripe-product-pages",
+    "description": "Product pages for Silverstripe CMS: product categories, product pages that own their SKU, images and brochures, and product file collections. Continues the page-based model of dynamic/silverstripe-products 1.x.",
     "authors": [
         {
             "name": "Dynamic",
@@ -13,13 +13,14 @@
     "type": "silverstripe-vendormodule",
     "license": "BSD-3-Clause",
     "require": {
-        "silverstripe/recipe-cms": "^5.0",
-        "dynamic/silverstripe-collection": "^3.0",
-        "symbiote/silverstripe-gridfieldextensions": "^4.0",
-        "bummzack/sortablefile": "^2.0"
+        "php": "^8.3",
+        "silverstripe/recipe-cms": "^6",
+        "dynamic/silverstripe-collection": "^4@dev",
+        "symbiote/silverstripe-gridfieldextensions": "^5",
+        "bummzack/sortablefile": "^3"
     },
     "require-dev": {
-        "silverstripe/recipe-testing": "^3"
+        "silverstripe/recipe-testing": "^4"
     },
     "autoload": {
         "psr-4": {
@@ -31,5 +32,13 @@
         "process-timeout": 600
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "conflict": {
+        "dynamic/silverstripe-products": "*"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-1": "1.x-dev"
+        }
+    }
 }
