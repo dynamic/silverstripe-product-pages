@@ -10,6 +10,6 @@ class Brochure extends ProductFile
      * @var string
      */
     private static $table_name = 'Brochure';
-    
+
     private static $extensions = [ProductFileDataExtension::class];
 }
